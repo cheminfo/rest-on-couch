@@ -1,9 +1,9 @@
 'use strict';
 
-const constants = require('../constants');
-const CouchError = require('../util/CouchError');
+const constants = require('../constants.mjs');
+const { CouchError } = require('../util/CouchError');
 const ldapSearch = require('../util/LDAP').search;
-const debug = require('../util/debug')('main:group');
+const debug = require('../util/debug').createDebug('main:group');
 
 const nanoMethods = require('./nano');
 const util = require('./util');

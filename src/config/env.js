@@ -1,7 +1,7 @@
 'use strict';
 
 const prefix = 'REST_ON_COUCH_';
-const debug = require('../util/debug')('roc:env-config');
+const debug = require('../util/debug').createDebug('roc:env-config');
 
 function getEnvConfig() {
   const envConfig = {};

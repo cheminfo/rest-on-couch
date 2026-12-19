@@ -1,7 +1,7 @@
 'use strict';
 
-const CouchError = require('../util/CouchError');
-const debug = require('../util/debug')('main:imports');
+const { CouchError } = require('../util/CouchError');
+const debug = require('../util/debug').createDebug('main:imports');
 
 const validateMethods = require('./validate');
 

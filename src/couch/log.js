@@ -2,7 +2,7 @@
 
 const util = require('util');
 
-const debug = require('../util/debug')('main:log');
+const debug = require('../util/debug').createDebug('main:log');
 
 const levels = {
   FATAL: 1,

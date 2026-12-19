@@ -3,7 +3,7 @@
 const { getGlobalConfig } = require('./config/config');
 const { open } = require('./connect');
 const setupAuditActions = require('./init/auditActions');
-const loadCouch = require('./util/load');
+const { loadCouch } = require('./util/load');
 
 async function initCouch() {
   const config = getGlobalConfig();

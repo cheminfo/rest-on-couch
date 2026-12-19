@@ -5,7 +5,7 @@ const LocalStrategy = require('passport-local').Strategy;
 
 const { auditLogin } = require('../../../audit/actions');
 const { getGlobalConfig } = require('../../../config/config');
-const isEmail = require('../../../util/isEmail');
+const { isEmail } = require('../../../util/isEmail');
 const auth = require('../../middleware/auth');
 const util = require('../../middleware/util');
 

@@ -1,7 +1,7 @@
 'use strict';
 
 const path = require('node:path');
-const constants = require('../constants.js');
+const constants = require('../constants.mjs');
 const fs = require('node:fs');
 
 module.exports = function requireImportScript(importPath) {

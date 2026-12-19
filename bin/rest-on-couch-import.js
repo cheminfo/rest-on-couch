@@ -11,9 +11,9 @@ const { getImportConfig } = require('../src/config/config');
 const { getHomeDir } = require('../src/config/home');
 const connect = require('../src/connect');
 const { importFile } = require('../src/import/index.mjs');
-const debug = require('../src/util/debug')('bin:import');
-const die = require('../src/util/die');
-const tryMove = require('../src/util/tryMove');
+const debug = require('../src/util/debug').createDebug('bin:import');
+const { die } = require('../src/util/die');
+const { tryMove } = require('../src/util/tryMove');
 const findFiles = require('../src/import/find_files');
 
 program

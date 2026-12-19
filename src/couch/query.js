@@ -1,8 +1,8 @@
 'use strict';
 
-const CouchError = require('../util/CouchError');
-const debug = require('../util/debug')('main:query');
-const ensureStringArray = require('../util/ensureStringArray');
+const { CouchError } = require('../util/CouchError');
+const debug = require('../util/debug').createDebug('main:query');
+const { ensureStringArray } = require('../util/ensureStringArray');
 const { getUserGroups } = require('../util/groups');
 
 const validateMethods = require('./validate');

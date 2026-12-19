@@ -6,9 +6,9 @@ const { version } = require('../../../package.json');
 const getConfig = require('../../config/config').getConfig;
 const views = require('../../design/views');
 const Couch = require('../../index');
-const CouchError = require('../../util/CouchError');
-const debug = require('../../util/debug')('middleware:couch');
-const getConfiguredDbs = require('../../util/getConfiguredDbs');
+const { CouchError } = require('../../util/CouchError');
+const debug = require('../../util/debug').createDebug('middleware:couch');
+const { getConfiguredDbs } = require('../../util/getConfiguredDbs');
 
 const auth = require('./auth');
 const respondOk = require('./respondOk');

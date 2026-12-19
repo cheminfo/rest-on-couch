@@ -3,8 +3,8 @@
 const { freeze } = require('immer');
 
 const getConfig = require('../config/config').getConfig;
-const constants = require('../constants');
-const CouchError = require('../util/CouchError');
+const constants = require('../constants.mjs');
+const { CouchError } = require('../util/CouchError');
 
 const log = require('./log');
 

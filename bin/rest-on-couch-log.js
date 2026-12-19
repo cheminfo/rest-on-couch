@@ -4,10 +4,10 @@
 
 const { program } = require('commander');
 
-const constants = require('../src/constants');
+const constants = require('../src/constants.mjs');
 const log = require('../src/couch/log');
 const Couch = require('../src/index');
-const debug = require('../src/util/debug')('bin:log');
+const debug = require('../src/util/debug').createDebug('bin:log');
 
 program
   .option('-d, --database <db>', 'Database name')

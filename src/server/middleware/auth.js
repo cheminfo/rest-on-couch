@@ -4,9 +4,9 @@ const got = require('got').default;
 const passport = require('koa-passport');
 
 const { getGlobalConfig } = require('../../config/config');
-const debug = require('../../util/debug')('auth');
-const isEmail = require('../../util/isEmail');
-const getNano = require('../../util/nanoShim');
+const debug = require('../../util/debug').createDebug('auth');
+const { isEmail } = require('../../util/isEmail');
+const { getNano } = require('../../util/nanoShim');
 
 const { decorateError } = require('./decorateError');
 const respondOk = require('./respondOk');

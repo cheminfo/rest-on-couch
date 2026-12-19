@@ -1,14 +1,12 @@
-'use strict';
+import Couch from '../index.js';
 
-const Couch = require('../index');
+import { createDebug } from './debug.js';
+import { getConfiguredDbs } from './getConfiguredDbs.js';
 
-const debug = require('./debug')('util:load');
-const getConfiguredDbs = require('./getConfiguredDbs');
+const debug = createDebug('util:load');
 
-async function loadCouch() {
+export async function loadCouch() {
   debug.trace('preload databases that have a configuration file');
   const configuredDbs = await getConfiguredDbs();
   configuredDbs.forEach((db) => Couch.get(db));
 }
-
-module.exports = loadCouch;

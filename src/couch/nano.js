@@ -1,7 +1,7 @@
 'use strict';
 
-const CouchError = require('../util/CouchError');
-const debug = require('../util/debug')('main:nano');
+const { CouchError } = require('../util/CouchError');
+const debug = require('../util/debug').createDebug('main:nano');
 
 async function getGroup(db, name) {
   debug.trace('get group');

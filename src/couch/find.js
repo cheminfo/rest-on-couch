@@ -2,7 +2,7 @@
 
 const debug = require('debug')('main:find');
 
-const CouchError = require('../util/CouchError');
+const { CouchError } = require('../util/CouchError');
 const { getUserGroups } = require('../util/groups');
 
 const validateMethods = require('./validate');

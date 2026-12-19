@@ -1,6 +1,4 @@
-'use strict';
-
-async function getUserGroups(ctx, user, right, groups, mine) {
+export async function getUserGroups(ctx, user, right, groups, mine) {
   var userGroups = await ctx.getGroupsByRight(user, right);
   userGroups.push(user);
   if (groups) {
@@ -22,7 +20,3 @@ async function getUserGroups(ctx, user, right, groups, mine) {
   }
   return userGroups;
 }
-
-module.exports = {
-  getUserGroups,
-};

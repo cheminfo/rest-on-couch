@@ -4,8 +4,8 @@
 
 const { deepmergeInto } = require('deepmerge-ts');
 
-const CouchError = require('../util/CouchError');
-const debug = require('../util/debug')('main:attachment');
+const { CouchError } = require('../util/CouchError');
+const debug = require('../util/debug').createDebug('main:attachment');
 
 const nanoMethods = require('./nano');
 
