@@ -37,10 +37,8 @@ const store = composeStoreWithMiddleware(
   window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__(),
 );
 
-// eslint-disable-next-line unicorn/no-top-level-side-effects
 persistStore(store, null, onRehydrated);
 
-// eslint-disable-next-line unicorn/no-top-level-side-effects
 store.dispatch(getRocStatus());
 
 export default store;

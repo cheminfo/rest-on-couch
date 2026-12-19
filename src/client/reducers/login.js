@@ -15,7 +15,8 @@ const initialState = {
   success: {},
 };
 
-export default function loginReducer(state = initialState, action = {}) {
+export default function loginReducer(state, action) {
+  state ??= initialState;
   switch (action.type) {
     case `${CHECK_LOGIN}_FULFILLED`: {
       return { ...state, ...onLogin(action.payload) };

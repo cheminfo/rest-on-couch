@@ -21,7 +21,8 @@ const initialState = {
   errors: {},
 };
 
-const databaseReducer = (state = initialState, action = {}) => {
+const databaseReducer = (state, action) => {
+  state ??= initialState;
   switch (action.type) {
     case CLEAR_GROUP_ERROR: {
       const index = getGroupIndex(state.userGroups, action);
