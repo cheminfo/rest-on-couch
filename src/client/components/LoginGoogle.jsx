@@ -5,7 +5,7 @@ import { checkLogin } from '../actions/login';
 import { API_ROOT } from '../api.ts';
 import { databaseManager } from '../store';
 
-// eslint-disable-next-line import/no-absolute-path
+// eslint-disable-next-line import/no-absolute-path,import/no-unresolved
 import googleSigninImage from '/assets/img/logo/google_signin.png?url';
 
 const LoginGoogleImpl = ({ doGoogleLogin }) => (

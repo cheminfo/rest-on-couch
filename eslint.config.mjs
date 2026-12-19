@@ -58,6 +58,14 @@ export default defineConfig(
     extends: [unicorn, react],
   },
   {
+    settings: {
+      'import-x/ignore': [
+        // Its index.d.ts contains invalid TypeScript (`AsyncFunction<>`).
+        'node_modules/redux-promise-middleware/',
+      ],
+    },
+  },
+  {
     files: ['scripts/**'],
     rules: {
       'no-console': 'off',
