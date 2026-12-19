@@ -1,8 +1,6 @@
-'use strict';
+import fs from 'fs-extra';
 
-const fs = require('fs-extra');
-
-module.exports = async function tryMove(from, to, suffix = 0) {
+export async function tryMove(from, to, suffix = 0) {
   if (suffix > 1000) {
     throw new Error('tryMove: too many retries');
   }
@@ -20,4 +18,4 @@ module.exports = async function tryMove(from, to, suffix = 0) {
     }
     await tryMove(from, to, ++suffix);
   }
-};
+}

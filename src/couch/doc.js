@@ -1,7 +1,7 @@
 'use strict';
 
-const CouchError = require('../util/CouchError');
-const debug = require('../util/debug')('main:doc');
+const { CouchError } = require('../util/CouchError');
+const debug = require('../util/debug').createDebug('main:doc');
 
 const nanoMethods = require('./nano');
 const util = require('./util');

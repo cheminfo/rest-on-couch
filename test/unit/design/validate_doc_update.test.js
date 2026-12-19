@@ -2,9 +2,7 @@ import { describe, it } from 'node:test';
 import { expect } from 'chai';
 
 import validateDocUpdate from '../../../src/design/validateDocUpdate.js';
-import constants from '../../../src/constants.js';
-
-const { globalRightTypes } = constants;
+import { globalRightTypes } from '../../../src/constants.mjs';
 
 describe('validate_doc_update', () => {
   describe('general', () => {

@@ -1,6 +1,6 @@
 'use strict';
 
-const debug = require('../util/debug')('config');
+const debug = require('../util/debug').createDebug('config');
 
 const cliConfig = require('./cli');
 const { getDbConfigOrDie } = require('./db');

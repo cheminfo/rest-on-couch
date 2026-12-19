@@ -1,9 +1,9 @@
 'use strict';
 
-const CouchError = require('../util/CouchError');
+const { CouchError } = require('../util/CouchError');
 const { search } = require('../util/LDAP');
-const debug = require('../util/debug')('main:user');
-const simpleMerge = require('../util/simpleMerge');
+const debug = require('../util/debug').createDebug('main:user');
+const { simpleMerge } = require('../util/simpleMerge');
 
 const nanoMethods = require('./nano');
 const validate = require('./validate');

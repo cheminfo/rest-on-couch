@@ -1,9 +1,9 @@
 'use strict';
 
 const { getGlobalConfig } = require('./config/config');
-const CouchError = require('./util/CouchError');
-const debug = require('./util/debug')('main:connect');
-const getNano = require('./util/nanoShim');
+const { CouchError } = require('./util/CouchError');
+const debug = require('./util/debug').createDebug('main:connect');
+const { getNano } = require('./util/nanoShim');
 
 let globalNano;
 let lastAuthentication = 0;

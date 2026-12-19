@@ -2,7 +2,7 @@
 
 const { getGlobalConfig } = require('../config/config');
 const { open } = require('../connect');
-const debug = require('../util/debug')('audit:actions');
+const debug = require('../util/debug').createDebug('audit:actions');
 
 let auditEnabled;
 

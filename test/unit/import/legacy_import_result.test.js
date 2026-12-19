@@ -1,7 +1,11 @@
 import { describe, it } from 'node:test';
 import { expect } from 'chai';
 
-import constants from '../../../src/constants.js';
+import {
+  IMPORT_UPDATE_$CONTENT_ONLY,
+  IMPORT_UPDATE_FULL,
+  IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+} from '../../../src/constants.mjs';
 import { LegacyImportResult } from '../../../src/import/LegacyImportResult.mjs';
 import ImportContext from '../../../src/import/ImportContext.mjs';
 import path from 'node:path';
@@ -17,7 +21,7 @@ const context = new ImportContext(
 function getValidResult(importType) {
   const result = new LegacyImportResult(context);
   switch (importType) {
-    case constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT:
+    case IMPORT_UPDATE_WITHOUT_ATTACHMENT:
       Object.assign(result, {
         id: 'test',
         kind: 'test',
@@ -32,7 +36,7 @@ function getValidResult(importType) {
       });
       result.skipAttachment();
       break;
-    case constants.IMPORT_UPDATE_$CONTENT_ONLY:
+    case IMPORT_UPDATE_$CONTENT_ONLY:
       Object.assign(result, {
         id: 'test',
         kind: 'test',
@@ -42,7 +46,7 @@ function getValidResult(importType) {
       result.skipAttachment();
       result.skipMetadata();
       break;
-    case constants.IMPORT_UPDATE_FULL:
+    case IMPORT_UPDATE_FULL:
       Object.assign(result, {
         id: 'test',
         kind: 'test',
@@ -75,47 +79,41 @@ function getValidResult(importType) {
 describe('LegacyImportResult', () => {
   it('valid import results', () => {
     // Valid results shouldn't throw
-    getValidResult(constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT).check();
-    getValidResult(constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT).check();
-    getValidResult(constants.IMPORT_UPDATE_$CONTENT_ONLY).check();
+    getValidResult(IMPORT_UPDATE_WITHOUT_ATTACHMENT).check();
+    getValidResult(IMPORT_UPDATE_WITHOUT_ATTACHMENT).check();
+    getValidResult(IMPORT_UPDATE_$CONTENT_ONLY).check();
   });
 
   it('valid update type', () => {
     // Check type of update
-    expect(getValidResult(constants.IMPORT_UPDATE_FULL).getUpdateType()).toBe(
-      constants.IMPORT_UPDATE_FULL,
+    expect(getValidResult(IMPORT_UPDATE_FULL).getUpdateType()).toBe(
+      IMPORT_UPDATE_FULL,
     );
     expect(
-      getValidResult(
-        constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT,
-      ).getUpdateType(),
-    ).toBe(constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT);
-    expect(
-      getValidResult(constants.IMPORT_UPDATE_$CONTENT_ONLY).getUpdateType(),
-    ).toBe(constants.IMPORT_UPDATE_$CONTENT_ONLY);
+      getValidResult(IMPORT_UPDATE_WITHOUT_ATTACHMENT).getUpdateType(),
+    ).toBe(IMPORT_UPDATE_WITHOUT_ATTACHMENT);
+    expect(getValidResult(IMPORT_UPDATE_$CONTENT_ONLY).getUpdateType()).toBe(
+      IMPORT_UPDATE_$CONTENT_ONLY,
+    );
   });
 
   it('throws when fields are missing - full upload', () => {
     // Mandotory fields
-    checkWithoutPropShouldThrow(
-      'id',
-      'id must be defined',
-      constants.IMPORT_UPDATE_FULL,
-    );
+    checkWithoutPropShouldThrow('id', 'id must be defined', IMPORT_UPDATE_FULL);
     checkWithoutPropShouldThrow(
       'kind',
       'kind must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutPropShouldThrow(
       'owner',
       'owner must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutPropShouldThrow(
       'groups',
       'groups must be of type Array',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
 
     // Additional attachments
@@ -123,55 +121,55 @@ describe('LegacyImportResult', () => {
     checkWithoutAttachmentPropShouldThrow(
       'filename',
       'filename must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAttachmentPropShouldThrow(
       'jpath',
       'jpath must be of type Array',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAttachmentPropShouldThrow(
       'field',
       'field must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAttachmentPropShouldThrow(
       'reference',
       'reference must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAttachmentPropShouldThrow(
       'content_type',
       'content_type must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAttachmentPropShouldThrow(
       'contents',
       'contents must be a Buffer or TypedArray',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithWrongTypeAttachmentPropShouldThrow(
       'contents',
       'this is a string',
       'contents must be a Buffer or TypedArray',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
 
     // Full import
     checkWithoutPropShouldThrow(
       'content_type',
       'content_type must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutPropShouldThrow(
       'field',
       'field must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutPropShouldThrow(
       'reference',
       'reference must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
 
     // Import without attachment
@@ -181,22 +179,22 @@ describe('LegacyImportResult', () => {
     checkWithoutPropShouldThrow(
       'id',
       'id must be defined',
-      constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+      IMPORT_UPDATE_WITHOUT_ATTACHMENT,
     );
     checkWithoutPropShouldThrow(
       'kind',
       'kind must be of type String',
-      constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+      IMPORT_UPDATE_WITHOUT_ATTACHMENT,
     );
     checkWithoutPropShouldThrow(
       'owner',
       'owner must be of type String',
-      constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+      IMPORT_UPDATE_WITHOUT_ATTACHMENT,
     );
     checkWithoutPropShouldThrow(
       'groups',
       'groups must be of type Array',
-      constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+      IMPORT_UPDATE_WITHOUT_ATTACHMENT,
     );
   });
 
@@ -204,22 +202,22 @@ describe('LegacyImportResult', () => {
     checkWithoutPropShouldThrow(
       'id',
       'id must be defined',
-      constants.IMPORT_UPDATE_$CONTENT_ONLY,
+      IMPORT_UPDATE_$CONTENT_ONLY,
     );
     checkWithoutPropShouldThrow(
       'kind',
       'kind must be of type String',
-      constants.IMPORT_UPDATE_$CONTENT_ONLY,
+      IMPORT_UPDATE_$CONTENT_ONLY,
     );
     checkWithoutPropShouldThrow(
       'owner',
       'owner must be of type String',
-      constants.IMPORT_UPDATE_$CONTENT_ONLY,
+      IMPORT_UPDATE_$CONTENT_ONLY,
     );
     checkWithoutPropShouldThrow(
       'groups',
       'groups must be of type Array',
-      constants.IMPORT_UPDATE_$CONTENT_ONLY,
+      IMPORT_UPDATE_$CONTENT_ONLY,
     );
   });
 

@@ -1,6 +1,6 @@
 import Couch from '../../src/index.js';
 import { getGlobalConfig } from '../../src/config/config.js';
-import getNano from '../../src/util/nanoShim.js';
+import { getNano } from '../../src/util/nanoShim.js';
 
 export async function resetDatabase(
   databaseName,

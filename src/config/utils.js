@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const debug = require('../util/debug')('config:utils');
+const debug = require('../util/debug').createDebug('config:utils');
 
 function loadConfigFileFromDir(dir) {
   const files = fs.readdirSync(dir);

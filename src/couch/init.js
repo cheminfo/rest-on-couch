@@ -3,10 +3,10 @@
 const objHash = require('object-hash');
 
 const connect = require('../connect');
-const constants = require('../constants');
+const constants = require('../constants.mjs');
 const getDesignDoc = require('../design/app');
-const CouchError = require('../util/CouchError');
-const debug = require('../util/debug')('main:init');
+const { CouchError } = require('../util/CouchError');
+const debug = require('../util/debug').createDebug('main:init');
 
 const nanoMethods = require('./nano');
 const util = require('./util');

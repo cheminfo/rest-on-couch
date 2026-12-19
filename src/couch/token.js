@@ -1,7 +1,7 @@
 'use strict';
 
-const CouchError = require('../util/CouchError');
-const debug = require('../util/debug')('main:token');
+const { CouchError } = require('../util/CouchError');
+const debug = require('../util/debug').createDebug('main:token');
 const token = require('../util/token');
 
 const { isValidUsername, ensureRightsArray } = require('./util');

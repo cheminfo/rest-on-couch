@@ -4,7 +4,10 @@ import { beforeEach, describe, it } from 'node:test';
 import { expect } from 'chai';
 
 import Couch from '../../src/index.js';
-import constants from '../../src/constants.js';
+import {
+  CUSTOM_DESIGN_DOC_NAME,
+  DESIGN_DOC_NAME,
+} from '../../src/constants.mjs';
 import entryUnicity from '../data/byOwnerEntryUnicity.js';
 import { resetDatabaseWithoutCouch } from '../utils/utils.js';
 
@@ -44,16 +47,14 @@ describe('basic initialization with custom design docs', () => {
   it('should have initialized the main app design document', async ({
     assert,
   }) => {
-    const app = await couch._db.getDocument(
-      `_design/${constants.DESIGN_DOC_NAME}`,
-    );
+    const app = await couch._db.getDocument(`_design/${DESIGN_DOC_NAME}`);
     assert.notEqual(app, null);
     assert.snapshot(app.filters?.abc);
   });
 
   it('should have initialized the default custom design doc', async () => {
     const app = await couch._db.getDocument(
-      `_design/${constants.CUSTOM_DESIGN_DOC_NAME}`,
+      `_design/${CUSTOM_DESIGN_DOC_NAME}`,
     );
     assert.notEqual(app, null);
     assert.ok(app.views.test);

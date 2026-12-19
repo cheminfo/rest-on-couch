@@ -2,9 +2,9 @@
 
 const assert = require('assert');
 
-const constants = require('../constants');
-const debug = require('../util/debug')('main:validate');
-const ensureStringArray = require('../util/ensureStringArray');
+const constants = require('../constants.mjs');
+const debug = require('../util/debug').createDebug('main:validate');
+const { ensureStringArray } = require('../util/ensureStringArray');
 
 const getGroup = require('./nano').getGroup;
 
