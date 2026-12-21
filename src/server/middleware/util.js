@@ -5,7 +5,7 @@ const compose = require('koa-compose');
 const { default: rawBody } = require('raw-body');
 
 const { getGlobalConfig } = require('../../config/config');
-const debug = require('../../util/debug')('middleware:util');
+const debug = require('../../util/debug').createDebug('middleware:util');
 
 const { decorateError, responseHasBody } = require('./decorateError');
 

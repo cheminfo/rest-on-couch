@@ -2,7 +2,7 @@
 
 const { getGlobalConfig } = require('../config/config');
 const auditDesignDoc = require('../design/audit');
-const debug = require('../util/debug')('main:initCouch');
+const debug = require('../util/debug').createDebug('main:initCouch');
 
 async function setupAuditActions(nano) {
   debug('setup audit actions');

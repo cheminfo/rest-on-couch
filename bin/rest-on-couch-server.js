@@ -5,7 +5,7 @@
 const { program } = require('commander');
 
 const server = require('../src/server/server');
-const debug = require('../src/util/debug')('bin:server');
+const debug = require('../src/util/debug').createDebug('bin:server');
 
 program
   .option('-c --config <path>', 'Path to custom config file')

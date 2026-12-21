@@ -13,7 +13,7 @@ const koaStatic = require('koa-static');
 
 const { getGlobalConfig } = require('../config/config');
 const initCouch = require('../initCouch');
-const debug = require('../util/debug')('server');
+const debug = require('../util/debug').createDebug('server');
 
 const api = require('./routes/api');
 const getAuthRouter = require('./routes/auth');

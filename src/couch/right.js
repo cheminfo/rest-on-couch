@@ -1,8 +1,8 @@
 'use strict';
 
-const constants = require('../constants');
-const CouchError = require('../util/CouchError');
-const debug = require('../util/debug')('main:right');
+const constants = require('../constants.mjs');
+const { CouchError } = require('../util/CouchError');
+const debug = require('../util/debug').createDebug('main:right');
 
 const nano = require('./nano');
 const util = require('./util');

@@ -72,7 +72,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['**/*.mjs'],
+    files: ['**/*.mjs', 'src/util/**'],
     languageOptions: {
       sourceType: 'module',
     },

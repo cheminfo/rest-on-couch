@@ -1,10 +1,10 @@
 'use strict';
 
-const debug = require('../../../util/debug.js')('auth:oidc');
+const debug = require('../../../util/debug.js').createDebug('auth:oidc');
 const OIDCStrategy = require('passport-openidconnect');
 
 const { auditLogin } = require('../../../audit/actions');
-const isEmail = require('../../../util/isEmail');
+const { isEmail } = require('../../../util/isEmail');
 
 exports.init = function initOidc(passport, router, authConfig, globalConfig) {
   passport.use(

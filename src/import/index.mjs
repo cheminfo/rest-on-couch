@@ -1,9 +1,9 @@
 import ImportContext from './ImportContext.mjs';
 import saveResult from './saveResult.mjs';
 
-import config from '../config/config.js';
-import debugUtils from '../util/debug.js';
-import constants from '../constants.js';
+import { getImportConfig } from '../config/config.js';
+import { createDebug } from '../util/debug.js';
+import { kImportType } from '../constants.mjs';
 import { EntryImportResult } from './EntryImportResult.mjs';
 import { LegacyImportResult } from './LegacyImportResult.mjs';
 import { SaveImportError } from './SaveImportError.mjs';
@@ -12,8 +12,7 @@ import { assertIsObjectOfSimplePrimitives } from './assert.mjs';
 
 export { ImportError } from './ImportError.mjs';
 
-const debug = debugUtils('import');
-const { kImportType } = constants;
+const debug = createDebug('import');
 
 // These types are useful for writing import scripts
 /** @typedef {InstanceType<typeof LegacyImportResult>} LegacyImportResultInstance */
@@ -26,7 +25,7 @@ export async function importFile(database, importName, filePath, options = {}) {
 
   const dryRun = !!options.dryRun;
 
-  const dbConfig = config.getImportConfig(database, importName);
+  const dbConfig = getImportConfig(database, importName);
 
   const importContext = new ImportContext(filePath, database);
   let results = [new LegacyImportResult(importContext)];

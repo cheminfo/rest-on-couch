@@ -1,15 +1,15 @@
-'use strict';
+import crypto from 'node:crypto';
+import http from 'node:http';
 
-const crypto = require('crypto');
-const http = require('http');
+import got from 'got';
 
-const got = require('got').default;
+import { getConfig } from '../config/config.js';
+import { DESIGN_DOC_NAME } from '../constants.mjs';
 
-const getConfig = require('../config/config').getConfig;
-const { DESIGN_DOC_NAME } = require('../constants');
+import { CouchError } from './CouchError.js';
+import { createDebug } from './debug.js';
 
-const CouchError = require('./CouchError');
-const debug = require('./debug')('nanoShim');
+const debug = createDebug('nanoShim');
 
 const hasOwnProperty = Object.prototype.hasOwnProperty;
 
@@ -388,7 +388,7 @@ function stringifyFunctions(key, value) {
   }
 }
 
-async function getNano(url, username, password) {
+export async function getNano(url, username, password) {
   const response = await got.post(`${url}/_session`, {
     responseType: 'json',
     json: {
@@ -415,5 +415,3 @@ function configureIndex(ctx, query) {
     query.use_index = `${designDoc}/${indexName}`;
   }
 }
-
-module.exports = getNano;

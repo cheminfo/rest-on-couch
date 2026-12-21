@@ -3,8 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const constants = require('../constants');
-const die = require('../util/die');
+const constants = require('../constants.mjs');
+const { die } = require('../util/die');
 
 const { getHomeDir, getHomeConfig } = require('./home');
 const { freeze } = require('immer');

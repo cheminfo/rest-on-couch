@@ -1,16 +1,16 @@
-'use strict';
+import { existsSync } from 'node:fs';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
-const { existsSync } = require('fs');
-const fs = require('fs/promises');
-const path = require('path');
+import { getGlobalConfig } from '../config/config.js';
 
-const { getGlobalConfig } = require('../config/config');
+import { createDebug } from './debug.js';
 
-const debug = require('./debug')('util:getConfiguredDbs');
+const debug = createDebug('util:getConfiguredDbs');
 
 let configuredDbsPromise;
 
-function getConfiguredDbs() {
+export function getConfiguredDbs() {
   if (configuredDbsPromise) return configuredDbsPromise;
   debug.trace('get list of databases that have a configuration file');
   const homeDir = getGlobalConfig().homeDir;
@@ -33,5 +33,3 @@ async function readConfiguredDbs(homeDir) {
   }
   return result;
 }
-
-module.exports = getConfiguredDbs;

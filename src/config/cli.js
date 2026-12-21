@@ -4,8 +4,8 @@ const path = require('path');
 
 const cliArguments = require('minimist')(process.argv.slice(2));
 
-const debug = require('../util/debug')('config:cli');
-const die = require('../util/die');
+const debug = require('../util/debug').createDebug('config:cli');
+const { die } = require('../util/die');
 
 module.exports = loadCliConfig(cliArguments.c || cliArguments.config);
 

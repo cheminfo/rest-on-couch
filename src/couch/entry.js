@@ -1,10 +1,10 @@
 'use strict';
 
 const { getGlobalConfig } = require('../config/config');
-const kEntryUnicity = require('../constants').kEntryUnicity;
-const CouchError = require('../util/CouchError');
-const debug = require('../util/debug')('main:entry');
-const ensureStringArray = require('../util/ensureStringArray');
+const { kEntryUnicity } = require('../constants.mjs');
+const { CouchError } = require('../util/CouchError');
+const debug = require('../util/debug').createDebug('main:entry');
+const { ensureStringArray } = require('../util/ensureStringArray');
 
 const nanoMethods = require('./nano');
 const util = require('./util');

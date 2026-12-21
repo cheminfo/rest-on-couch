@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const getConfig = require('../config/config').getConfig;
-const constants = require('../constants');
+const constants = require('../constants.mjs');
 
 const filters = require('./filters');
 const updates = require('./updates');

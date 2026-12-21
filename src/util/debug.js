@@ -1,13 +1,11 @@
-'use strict';
-
-const debugPkg = require('debug');
+import debugPkg from 'debug';
 
 const logError = debugPkg('couch:error');
 const logWarning = debugPkg('couch:warn');
 const logDebug = debugPkg('couch:debug');
 const logTrace = debugPkg('couch:trace');
 
-module.exports = function debug(prefix) {
+export function createDebug(prefix) {
   const func = (message, ...args) =>
     logDebug(`(${prefix}) ${message}`, ...args);
   func.error = (message, ...args) =>
@@ -18,4 +16,4 @@ module.exports = function debug(prefix) {
   func.trace = (message, ...args) =>
     logTrace(`(${prefix}) ${message}`, ...args);
   return func;
-};
+}

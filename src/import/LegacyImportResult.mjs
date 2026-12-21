@@ -5,7 +5,11 @@
  * @typedef {import("./ImportAnalysis.mjs").Analysis | ImportAttachmentWithData} ImportAttachment
  */
 
-import constants from '../constants.js';
+import {
+  IMPORT_UPDATE_$CONTENT_ONLY,
+  IMPORT_UPDATE_FULL,
+  IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+} from '../constants.mjs';
 import { checkEntry, checkUniqueAttachmentFilenames } from './assert.mjs';
 import { ImportAnalysis } from './ImportAnalysis.mjs';
 import { EntryImportResult } from './EntryImportResult.mjs';
@@ -22,11 +26,11 @@ export class LegacyImportResult extends EntryImportResult {
   // Based on the kind of information provided,
   getUpdateType() {
     if (!this.#attachmentIsSkipped && !this.#metadataIsSkipped) {
-      return constants.IMPORT_UPDATE_FULL;
+      return IMPORT_UPDATE_FULL;
     } else if (!this.#metadataIsSkipped && this.#attachmentIsSkipped) {
-      return constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT;
+      return IMPORT_UPDATE_WITHOUT_ATTACHMENT;
     } else if (this.#attachmentIsSkipped && this.#metadataIsSkipped) {
-      return constants.IMPORT_UPDATE_$CONTENT_ONLY;
+      return IMPORT_UPDATE_$CONTENT_ONLY;
     } else {
       throw new Error('Cannot skip metadata without skipping attachment');
     }
@@ -84,7 +88,7 @@ export class LegacyImportResult extends EntryImportResult {
   getAnalyses() {
     const importAttachments = [];
     switch (this.getUpdateType()) {
-      case constants.IMPORT_UPDATE_FULL: {
+      case IMPORT_UPDATE_FULL: {
         const mainFilename =
           this.filename === null ? this._context.filename : this.filename;
         importAttachments.push({
@@ -99,7 +103,7 @@ export class LegacyImportResult extends EntryImportResult {
         break;
       }
 
-      case constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT: {
+      case IMPORT_UPDATE_WITHOUT_ATTACHMENT: {
         importAttachments.push({
           jpath: this.jpath,
           reference: this.reference,
@@ -108,7 +112,7 @@ export class LegacyImportResult extends EntryImportResult {
         break;
       }
 
-      case constants.IMPORT_UPDATE_$CONTENT_ONLY: {
+      case IMPORT_UPDATE_$CONTENT_ONLY: {
         // Nothing to do
         break;
       }

@@ -2,7 +2,7 @@ import { before, beforeEach, describe, it } from 'node:test';
 import { expect } from 'chai';
 
 import { getGlobalConfig } from '../../../src/config/config.js';
-import getNano from '../../../src/util/nanoShim.js';
+import { getNano } from '../../../src/util/nanoShim.js';
 import { authenticateAs } from '../../utils/authenticate.js';
 import { getAgent } from '../../utils/agent.js';
 

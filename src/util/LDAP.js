@@ -1,8 +1,8 @@
-'use strict';
+import ldapjs from 'ldapjs';
 
-const ldapjs = require('ldapjs');
+import { createDebug } from './debug.js';
 
-const debug = require('./debug')('ldap:client');
+const debug = createDebug('ldap:client');
 
 const defaultSearchOptions = {
   scope: 'sub',
@@ -14,7 +14,7 @@ const defaultLdapOptions = {
   timeout: 2000,
 };
 
-function search(ldapOptions, searchOptions) {
+export function search(ldapOptions, searchOptions) {
   searchOptions = { ...defaultSearchOptions, ...searchOptions };
   ldapOptions = { ...defaultLdapOptions, ...ldapOptions };
 
@@ -22,6 +22,9 @@ function search(ldapOptions, searchOptions) {
     // ldap options should include bind options
     // if client could know when it is ready
     // promises would be much easier to handle :-(
+
+    // ldapjs is CommonJS and Node.js cannot detect its named exports.
+    // eslint-disable-next-line import/no-named-as-default-member
     const client = ldapjs.createClient(ldapOptions);
     client.on('error', (e) => {
       reject(e);
@@ -87,7 +90,3 @@ function bind(client, DN, password) {
     }
   });
 }
-
-module.exports = {
-  search,
-};

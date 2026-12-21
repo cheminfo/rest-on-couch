@@ -1,7 +1,11 @@
 import { describe, it } from 'node:test';
 import { expect } from 'chai';
 
-import constants from '../../../src/constants.js';
+import {
+  IMPORT_UPDATE_$CONTENT_ONLY,
+  IMPORT_UPDATE_FULL,
+  IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+} from '../../../src/constants.mjs';
 import { EntryImportResult } from '../../../src/import/EntryImportResult.mjs';
 import path from 'node:path';
 import ImportContext from '../../../src/import/ImportContext.mjs';
@@ -17,7 +21,7 @@ const context = new ImportContext(
 function getValidResult(importType) {
   const result = new EntryImportResult(context);
   switch (importType) {
-    case constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT:
+    case IMPORT_UPDATE_WITHOUT_ATTACHMENT:
       Object.assign(result, {
         id: 'test',
         kind: 'test',
@@ -32,14 +36,14 @@ function getValidResult(importType) {
         },
       });
       break;
-    case constants.IMPORT_UPDATE_$CONTENT_ONLY:
+    case IMPORT_UPDATE_$CONTENT_ONLY:
       Object.assign(result, {
         id: 'test',
         kind: 'test',
         owner: 'a@a.com',
       });
       break;
-    case constants.IMPORT_UPDATE_FULL: {
+    case IMPORT_UPDATE_FULL: {
       Object.assign(result, {
         id: 'test',
         kind: 'test',
@@ -80,9 +84,9 @@ function getValidResult(importType) {
 describe('EntryImportResult', () => {
   it('valid import results', () => {
     // Valid results shouldn't throw
-    getValidResult(constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT).check();
-    getValidResult(constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT).check();
-    getValidResult(constants.IMPORT_UPDATE_$CONTENT_ONLY).check();
+    getValidResult(IMPORT_UPDATE_WITHOUT_ATTACHMENT).check();
+    getValidResult(IMPORT_UPDATE_WITHOUT_ATTACHMENT).check();
+    getValidResult(IMPORT_UPDATE_$CONTENT_ONLY).check();
   });
 
   it('throws when fields are missing - full upload', () => {
@@ -90,87 +94,87 @@ describe('EntryImportResult', () => {
     checkWithoutEntryPropShouldThrow(
       'id',
       'id must be defined',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutEntryPropShouldThrow(
       'kind',
       'kind must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutEntryPropShouldThrow(
       'owner',
       'owner must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutEntryPropShouldThrow(
       'groups',
       'groups must be of type Array',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
 
     // Additional attachments
     checkWithoutAttachmentPropShouldThrow(
       'filename',
       'filename must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAnalysisPropShouldThrow(
       'jpath',
       'jpath must be of type Array',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAttachmentPropShouldThrow(
       'field',
       'field must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAnalysisPropShouldThrow(
       'reference',
       'reference must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAttachmentPropShouldThrow(
       'content_type',
       'content_type must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAnalysisPropShouldThrow(
       'metadata',
       'metadata must be of type Object',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAttachmentPropShouldThrow(
       'contents',
       'contents must be a Buffer or TypedArray',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithWrongTypeAttachmentPropShouldThrow(
       'contents',
       'this is a string',
       'contents must be a Buffer or TypedArray',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
 
     // Full import
     checkWithoutAttachmentPropShouldThrow(
       'content_type',
       'content_type must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAnalysisPropShouldThrow(
       'metadata',
       'metadata must be of type Object',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAttachmentPropShouldThrow(
       'field',
       'field must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
     checkWithoutAnalysisPropShouldThrow(
       'reference',
       'reference must be of type String',
-      constants.IMPORT_UPDATE_FULL,
+      IMPORT_UPDATE_FULL,
     );
 
     // Import without attachment
@@ -180,22 +184,22 @@ describe('EntryImportResult', () => {
     checkWithoutEntryPropShouldThrow(
       'id',
       'id must be defined',
-      constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+      IMPORT_UPDATE_WITHOUT_ATTACHMENT,
     );
     checkWithoutEntryPropShouldThrow(
       'kind',
       'kind must be of type String',
-      constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+      IMPORT_UPDATE_WITHOUT_ATTACHMENT,
     );
     checkWithoutEntryPropShouldThrow(
       'owner',
       'owner must be of type String',
-      constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+      IMPORT_UPDATE_WITHOUT_ATTACHMENT,
     );
     checkWithoutEntryPropShouldThrow(
       'groups',
       'groups must be of type Array',
-      constants.IMPORT_UPDATE_WITHOUT_ATTACHMENT,
+      IMPORT_UPDATE_WITHOUT_ATTACHMENT,
     );
   });
 
@@ -203,22 +207,22 @@ describe('EntryImportResult', () => {
     checkWithoutEntryPropShouldThrow(
       'id',
       'id must be defined',
-      constants.IMPORT_UPDATE_$CONTENT_ONLY,
+      IMPORT_UPDATE_$CONTENT_ONLY,
     );
     checkWithoutEntryPropShouldThrow(
       'kind',
       'kind must be of type String',
-      constants.IMPORT_UPDATE_$CONTENT_ONLY,
+      IMPORT_UPDATE_$CONTENT_ONLY,
     );
     checkWithoutEntryPropShouldThrow(
       'owner',
       'owner must be of type String',
-      constants.IMPORT_UPDATE_$CONTENT_ONLY,
+      IMPORT_UPDATE_$CONTENT_ONLY,
     );
     checkWithoutEntryPropShouldThrow(
       'groups',
       'groups must be of type Array',
-      constants.IMPORT_UPDATE_$CONTENT_ONLY,
+      IMPORT_UPDATE_$CONTENT_ONLY,
     );
   });
 
@@ -398,13 +402,13 @@ describe('EntryImportResult', () => {
   });
 
   it('accepts object of simple primitives as importLogData', () => {
-    const result = getValidResult(constants.IMPORT_UPDATE_$CONTENT_ONLY);
+    const result = getValidResult(IMPORT_UPDATE_$CONTENT_ONLY);
     result.importLogData = { a: 1, b: [2, { c: 'three' }] };
     expect(() => result.check()).not.toThrow();
   });
 
   it('rejects an importLogData which is not an object of simple primitives', () => {
-    const result = getValidResult(constants.IMPORT_UPDATE_$CONTENT_ONLY);
+    const result = getValidResult(IMPORT_UPDATE_$CONTENT_ONLY);
     result.importLogData = new Date();
     expect(() => result.check()).toThrow(
       /must be an object made of simple primitives/,
@@ -412,19 +416,19 @@ describe('EntryImportResult', () => {
   });
 
   it('rejects an importLogData which is not an object of simple primitives (nested)', () => {
-    const result1 = getValidResult(constants.IMPORT_UPDATE_$CONTENT_ONLY);
+    const result1 = getValidResult(IMPORT_UPDATE_$CONTENT_ONLY);
     result1.importLogData = { property: new Date() };
     expect(() => result1.check()).toThrow(
       /must be an object made of simple primitives/,
     );
 
-    const result2 = getValidResult(constants.IMPORT_UPDATE_$CONTENT_ONLY);
+    const result2 = getValidResult(IMPORT_UPDATE_$CONTENT_ONLY);
     result2.importLogData = { property: [new Date()] };
     expect(() => result2.check()).toThrow(
       /must be an object made of simple primitives/,
     );
 
-    const result3 = getValidResult(constants.IMPORT_UPDATE_$CONTENT_ONLY);
+    const result3 = getValidResult(IMPORT_UPDATE_$CONTENT_ONLY);
     result3.importLogData = { property: [{ date: new Date() }] };
     expect(() => result3.check()).toThrow(
       /must be an object made of simple primitives/,

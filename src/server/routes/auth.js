@@ -13,8 +13,8 @@ router.use(async (ctx, next) => {
 });
 
 const { getGlobalConfig } = require('../../config/config');
-const debug = require('../../util/debug')('auth');
-const die = require('../../util/die');
+const debug = require('../../util/debug').createDebug('auth');
+const { die } = require('../../util/die');
 const auth = require('../middleware/auth');
 const util = require('../middleware/util');
 

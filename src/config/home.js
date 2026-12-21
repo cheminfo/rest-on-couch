@@ -3,7 +3,7 @@
 const path = require('node:path');
 const { loadConfigFileFromDir } = require('./utils.js');
 
-const debug = require('../util/debug')('config:home');
+const debug = require('../util/debug').createDebug('config:home');
 
 function getHomeDir() {
   let homeDir = process.env.REST_ON_COUCH_HOME_DIR;

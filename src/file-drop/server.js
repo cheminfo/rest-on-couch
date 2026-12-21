@@ -11,8 +11,8 @@ const { Router } = require('@koa/router');
 const Koa = require('koa');
 
 const { getGlobalConfig } = require('../config/config');
-const debug = require('../util/debug')('server');
-const tryMove = require('../util/tryMove');
+const debug = require('../util/debug').createDebug('server');
+const { tryMove } = require('../util/tryMove');
 
 const router = new Router();
 

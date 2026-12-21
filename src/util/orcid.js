@@ -1,5 +1,3 @@
-'use strict';
-
 function generateCheckDigit(noHyphenOrcid) {
   // https://support.orcid.org/hc/en-us/articles/360006897674-Structure-of-the-ORCID-Identifier
   let total = 0;
@@ -12,7 +10,7 @@ function generateCheckDigit(noHyphenOrcid) {
   return result === 10 ? 'X' : String(result);
 }
 
-function okOrcid(orcid) {
+export function okOrcid(orcid) {
   // based on https://github.com/zimeon/orcid-feed-js
   if (typeof orcid !== 'string') {
     return false;
@@ -29,5 +27,3 @@ function okOrcid(orcid) {
   }
   return true;
 }
-
-module.exports = okOrcid;
